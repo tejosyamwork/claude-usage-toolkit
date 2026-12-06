@@ -20,6 +20,13 @@ class ComparisonTests(unittest.TestCase):
     def test_zero_baseline_has_no_percentage(self):
         self.assertIsNone(compare([("a", "baseline", "1", 0, True), ("a", "x", "1", 1, True)])[0][2])
 
+    def test_short_row_is_reported(self):
+        with tempfile.TemporaryDirectory() as temp:
+            p = Path(temp) / "data.csv"
+            p.write_text("task,variant,run,input_tokens,output_tokens,passed\na,baseline,1\n")
+            with self.assertRaisesRegex(ValueError, "missing field"):
+                load(p)
+
 
 if __name__ == "__main__":
     unittest.main()
