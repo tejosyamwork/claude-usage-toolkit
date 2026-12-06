@@ -1,0 +1,5 @@
+task,variant,run,input_tokens,output_tokens,passed
+headline,baseline,1,1000,150,true
+headline,concise,1,1020,90,true
+summary,baseline,1,2500,300,true
+summary,concise,1,2530,170,false
