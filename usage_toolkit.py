@@ -16,6 +16,8 @@ def load(path):
             raise ValueError("Missing columns: " + ", ".join(sorted(missing)))
         rows, keys = [], set()
         for line, row in enumerate(reader, 2):
+            if any(row.get(k) is None for k in REQUIRED):
+                raise ValueError(f"Line {line}: missing field")
             task, variant, run = (row[k].strip() for k in ("task", "variant", "run"))
             if not task or not variant or not run:
                 raise ValueError(f"Line {line}: task, variant and run are required")
